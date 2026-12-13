@@ -8,7 +8,8 @@
 // In Spotify: open a playlist > "..." > Share > Copy link to playlist,
 // then paste the link below. Add as many as you like.
 const MUSIC_PLAYLISTS = [
-    { name: 'My Playlist', url: 'PASTE_YOUR_SPOTIFY_PLAYLIST_LINK_HERE' },
+    { name: 'Witch House & Ambient Sounds', url: 'https://open.spotify.com/playlist/52I0gcZ4IYLuknOpQEk4DQ?si=uo_Yf4NQR3m-h-gLX-DzQA' },
+    { name: 'Alternative Rock & Metal', url: 'https://open.spotify.com/playlist/0zCv3CmKWgHyRci2x6fhcH?si=x1raVVWhQhaQfUcgHsenpg'},
     // { name: 'Another Playlist', url: 'https://open.spotify.com/playlist/...' },
 ];
 

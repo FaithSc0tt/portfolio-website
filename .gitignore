@@ -1,2 +1,5 @@
 # JetBrains editor settings
 .idea/
+
+# Full Vista icon pack (the site uses the exported copies in vista-icons/)
+Windows Vista Icons/
