@@ -61,7 +61,7 @@
         </div>
 
         <!-- Icon 6: Music -->
-        <div class="icon" onclick="openWindow('projects')">
+        <div class="icon" onclick="openWindow('music')">
             <div class="icon-image">
                 <img src="win98-icons/png/cd_audio_cd-1.png" alt="My Music">
             </div>
@@ -265,6 +265,60 @@ Try typing something!</textarea>
         </div>
     </div>
 
+    <!-- Music Player Window -->
+    <div class="window" id="music-window" style="top: 60px; left: 220px; width: 340px; height: 560px;">
+        <div class="window-header">
+            <span class="window-title">My Music</span>
+            <div class="window-controls">
+                <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('music')">_</a>
+                <a href="#" class="window-button close-btn" onclick="closeWindow('music')">×</a>
+            </div>
+        </div>
+        <div class="window-content music-content">
+            <div class="player">
+                <!-- Display: play state, time, visualiser and scrolling title -->
+                <div class="player-display">
+                    <div class="player-display-left">
+                        <div class="player-readout">
+                            <span id="player-state" class="player-state">&#10074;&#10074;</span>
+                            <span id="player-time" class="player-time">00:00</span>
+                        </div>
+                        <canvas id="player-visualiser" class="player-visualiser" width="76" height="18"></canvas>
+                    </div>
+                    <div class="player-display-right">
+                        <div id="player-marquee" class="player-marquee">MY MUSIC</div>
+                        <div class="player-badges">
+                            <span>SPOTIFY</span><span>STEREO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seek bar -->
+                <input type="range" id="player-seek" class="player-seek" min="0" max="1" value="0"
+                       aria-label="Seek" oninput="onSeekInput()" onchange="onSeekChange(this.value)">
+
+                <!-- Transport buttons -->
+                <div class="player-controls">
+                    <button onclick="musicPrev()" title="Previous playlist" aria-label="Previous playlist">&#9198;</button>
+                    <button onclick="musicPlay()" title="Play" aria-label="Play">&#9654;</button>
+                    <button onclick="musicPause()" title="Pause" aria-label="Pause">&#9208;</button>
+                    <button onclick="musicStop()" title="Stop" aria-label="Stop">&#9209;</button>
+                    <button onclick="musicNext()" title="Next playlist" aria-label="Next playlist">&#9197;</button>
+                    <button onclick="musicOpenInSpotify()" class="player-open" title="Open in Spotify">Open</button>
+                </div>
+
+                <!-- Playlists -->
+                <div class="player-section-title">PLAYLISTS</div>
+                <ol id="player-playlists" class="player-playlists"></ol>
+
+                <!-- Spotify embed (track list and sign-in) -->
+                <div class="player-embed">
+                    <div id="spotify-embed"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <!-- TASKBAR -->
@@ -321,5 +375,6 @@ Try typing something!</textarea>
 
 <!-- Custom JavaScript -->
 <script src="script.js"></script>
+<script src="music.js"></script>
 </body>
 </html>

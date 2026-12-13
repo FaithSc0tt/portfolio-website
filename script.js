@@ -21,6 +21,10 @@ function openWindow(windowId) {
     windowEl.classList.add('visible');
     windowEl.classList.remove('inactive');
     openWindows.add(windowId);
+
+    if (windowId === 'music' && typeof initMusicPlayer === 'function') {
+        initMusicPlayer();
+    }
     setActiveWindow(windowId);
     addToTaskbar(windowId);
     closeStartMenu();
@@ -146,7 +150,8 @@ function getWindowTitle(windowId) {
         'projects': 'My Projects',
         'calculator': 'Calculator',
         'themes': 'Display Properties',
-        'notepad': 'Notepad'
+        'notepad': 'Notepad',
+        'music': 'My Music'
     };
     return titles[windowId] || windowId;
 }
