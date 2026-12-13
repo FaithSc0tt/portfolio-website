@@ -3,3 +3,6 @@
 
 # Full Vista icon pack (the site uses the exported copies in vista-icons/)
 Windows Vista Icons/
+
+# Photos, artwork and videos uploaded for the galleries (kept locally, not on GitHub)
+media/
