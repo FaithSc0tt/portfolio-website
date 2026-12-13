@@ -1904,8 +1904,8 @@ html:not(.aero) #music-window.skin-aero .close-btn {
     border-top: none;
 }
 
-/* ----- Buttons and form fields (the music player keeps its own) ----- */
-.aero button:not([class*="player-"]),
+/* ----- Buttons and form fields (the music player and Explorer toolbar keep their own) ----- */
+.aero button:not([class*="player-"]):not([class*="explorer-"]),
 .aero input[type="button"],
 .aero input[type="submit"],
 .aero .dialog-button {
@@ -1919,7 +1919,7 @@ html:not(.aero) #music-window.skin-aero .close-btn {
     color: #000;
 }
 
-.aero button:not([class*="player-"]):hover,
+.aero button:not([class*="player-"]):not([class*="explorer-"]):hover,
 .aero input[type="button"]:hover,
 .aero input[type="submit"]:hover,
 .aero .dialog-button:hover {
@@ -1927,7 +1927,7 @@ html:not(.aero) #music-window.skin-aero .close-btn {
     background: linear-gradient(180deg, #eaf6fd 0%, #d9f0fc 49%, #bee6fd 50%, #a7d9f5 100%);
 }
 
-.aero button:not([class*="player-"]):active,
+.aero button:not([class*="player-"]):not([class*="explorer-"]):active,
 .aero input[type="button"]:active,
 .aero input[type="submit"]:active,
 .aero .dialog-button:active {
@@ -2130,5 +2130,318 @@ html:not(.aero) #music-window.skin-aero .close-btn {
     .aero .icon-image {
         width: 40px;
         height: 40px;
+    }
+}
+
+/* ===== MY PROJECTS: VISTA-STYLE EXPLORER ===== */
+#projects-window .window-content.explorer {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    color: #1e1e1e;
+    font-family: 'Segoe UI', 'Helvetica Neue', Tahoma, Arial, sans-serif;
+    font-size: 12px;
+}
+
+/* Address bar */
+.explorer-addressbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 6px;
+    background: linear-gradient(180deg, #f5f9fd 0%, #dfe9f5 100%);
+    border-bottom: 1px solid #a0afc3;
+}
+
+.explorer-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid #3c6ea8;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #ffffff 0%, #cfe6fb 35%, #4a8fd8 80%, #2a6bbf 100%);
+    color: #fff;
+    cursor: pointer;
+}
+
+.explorer-nav-btn svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+    filter: drop-shadow(0 1px 1px rgba(0, 40, 100, 0.6));
+}
+
+.explorer-nav-btn:disabled {
+    filter: grayscale(0.7) opacity(0.55);
+    cursor: default;
+}
+
+.explorer-address {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    height: 24px;
+    margin-left: 4px;
+    padding: 0 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    background: #fff;
+    border: 1px solid #8ea3be;
+    border-radius: 2px;
+}
+
+.explorer-address img {
+    width: 16px;
+    height: 16px;
+}
+
+.explorer-crumb-sep {
+    font-size: 7px;
+    color: #555;
+}
+
+.explorer-search {
+    flex-shrink: 0;
+    width: 140px;
+}
+
+.explorer-search input {
+    width: 100%;
+    height: 24px;
+    padding: 2px 6px;
+}
+
+/* Command bar */
+.explorer-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 6px;
+    background: linear-gradient(180deg, #5b85b5 0%, #345f94 50%, #23497a 51%, #3c6ca4 100%);
+    border-bottom: 1px solid #1b3a63;
+}
+
+.explorer-tool {
+    padding: 3px 10px;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+.explorer-tool:hover:not(:disabled) {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.explorer-tool:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.explorer-count {
+    margin-left: auto;
+    padding-right: 4px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+}
+
+/* Navigation pane and file area */
+.explorer-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.explorer-nav {
+    flex-shrink: 0;
+    width: 150px;
+    padding: 8px 6px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #f3f7fc 0%, #e3ecf7 100%);
+    border-right: 1px solid #c5d3e5;
+}
+
+.explorer-nav-title {
+    margin: 0 4px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1e3287;
+}
+
+#projects-window .explorer-nav a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 6px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: #1e1e1e;
+    text-decoration: none;
+}
+
+#projects-window .explorer-nav a:hover {
+    background: #e5f3fb;
+    border-color: #a8d8f4;
+}
+
+#projects-window .explorer-nav a.current {
+    background: linear-gradient(180deg, #dcebfc 0%, #c1dbfc 100%);
+    border-color: #7da2ce;
+}
+
+.explorer-nav img,
+.explorer-nav i {
+    width: 16px;
+    height: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.explorer-main {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    align-content: start;
+    gap: 4px;
+    padding: 8px;
+    overflow-y: auto;
+    background: #fff;
+}
+
+/* Folders, in Vista's "Tiles" view */
+.explorer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    outline: none;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.explorer-item img {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+}
+
+.explorer-item-text {
+    min-width: 0;
+}
+
+.explorer-item-name,
+.explorer-item-meta {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.explorer-item-name {
+    color: #000;
+}
+
+.explorer-item-meta {
+    font-size: 11px;
+    color: #6d6d6d;
+}
+
+.explorer-item:hover {
+    background: linear-gradient(180deg, #f5faff 0%, #e5f1fd 100%);
+    border-color: #b8d6fb;
+}
+
+.explorer-item.selected {
+    background: linear-gradient(180deg, #dcebfc 0%, #c1dbfc 100%);
+    border-color: #7da2ce;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.explorer-empty {
+    grid-column: 1 / -1;
+    padding: 12px;
+    color: #6d6d6d;
+}
+
+/* Details pane */
+.explorer-details {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 72px;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, #f4f9fd 0%, #dbe8f5 100%);
+    border-top: 1px solid #a0afc3;
+}
+
+.explorer-details > img {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+}
+
+.explorer-details-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.explorer-details-name {
+    font-size: 13px;
+    color: #1e1e1e;
+}
+
+.explorer-details-desc {
+    color: #444;
+}
+
+.explorer-details-meta {
+    font-size: 11px;
+    color: #6d6d6d;
+}
+
+#explorer-details-open:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Windows Classic: plainer grey bars */
+html:not(.aero) .explorer-addressbar,
+html:not(.aero) .explorer-details {
+    background: var(--window-bg);
+}
+
+html:not(.aero) .explorer-toolbar {
+    background: var(--window-bg);
+    border-bottom: 1px solid var(--window-border-dark);
+}
+
+html:not(.aero) .explorer-tool,
+html:not(.aero) .explorer-count {
+    color: var(--text-color);
+    text-shadow: none;
+}
+
+/* Small screens: drop the navigation pane and search box */
+@media (max-width: 480px) {
+    .explorer-nav,
+    .explorer-search {
+        display: none;
     }
 }

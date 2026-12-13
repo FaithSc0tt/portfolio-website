@@ -138,7 +138,7 @@
     </div>
 
     <!-- Projects Window -->
-    <div class="window" id="projects-window" style="top: 80px; left: 150px; width: 500px; height: 400px;">
+    <div class="window" id="projects-window" style="top: 80px; left: 150px; width: 640px; height: 440px;">
         <div class="window-header">
             <img class="window-icon" src="vista-icons/projects-16.png" alt="">
             <span class="window-title">My Projects</span>
@@ -148,10 +148,57 @@
                 <a href="#" class="window-button close-btn" onclick="closeWindow('projects')">×</a>
             </div>
         </div>
-        <div class="window-content" style="padding: 0;">
-            <iframe src="https://example.com" width="100%" height="100%" frameborder="0" style="border: none;">
-                <p>Your browser does not support iframes. Please visit <a href="https://example.com">example.com</a> directly.</p>
-            </iframe>
+        <div class="window-content explorer">
+            <!-- Address bar: back/forward, breadcrumb, search -->
+            <div class="explorer-addressbar">
+                <button class="explorer-nav-btn" disabled aria-label="Back">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5V3z"/></svg>
+                </button>
+                <button class="explorer-nav-btn" disabled aria-label="Forward">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5V3z"/></svg>
+                </button>
+                <div class="explorer-address">
+                    <img src="vista-icons/projects-16.png" alt="">
+                    <span>Faith</span>
+                    <span class="explorer-crumb-sep">&#9654;</span>
+                    <span>My Projects</span>
+                </div>
+                <div class="explorer-search">
+                    <input type="text" placeholder="Search" aria-label="Search projects" oninput="renderProjects(this.value)">
+                </div>
+            </div>
+
+            <!-- Command bar -->
+            <div class="explorer-toolbar">
+                <button class="explorer-tool" id="explorer-open-btn" onclick="openSelectedProject()" disabled>Open on GitHub</button>
+                <a class="explorer-tool" href="https://github.com/FaithSc0tt" target="_blank" rel="noopener noreferrer">All my repositories</a>
+                <span class="explorer-count" id="explorer-count"></span>
+            </div>
+
+            <div class="explorer-body">
+                <!-- Navigation pane -->
+                <nav class="explorer-nav" aria-label="Favorite links">
+                    <div class="explorer-nav-title">Favorite Links</div>
+                    <a href="#" onclick="openWindow('about'); return false;"><img src="vista-icons/about-16.png" alt=""> About Me</a>
+                    <a href="#" class="current" onclick="return false;"><img src="vista-icons/projects-16.png" alt=""> My Projects</a>
+                    <a href="#" onclick="openWindow('music'); return false;"><img src="vista-icons/music-16.png" alt=""> My Music</a>
+                    <a href="https://github.com/FaithSc0tt" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                </nav>
+
+                <!-- Project folders (filled in by projects.js) -->
+                <div class="explorer-main" id="explorer-items" role="listbox" aria-label="Projects"></div>
+            </div>
+
+            <!-- Details pane -->
+            <div class="explorer-details">
+                <img src="vista-icons/folder-48.png" alt="">
+                <div class="explorer-details-text">
+                    <div class="explorer-details-name" id="explorer-details-name"></div>
+                    <div class="explorer-details-desc" id="explorer-details-desc"></div>
+                    <div class="explorer-details-meta" id="explorer-details-meta"></div>
+                </div>
+                <button id="explorer-details-open" onclick="openSelectedProject()" disabled>Open on GitHub</button>
+            </div>
         </div>
     </div>
 
@@ -432,5 +479,6 @@ Try typing something!</textarea>
 <!-- Custom JavaScript -->
 <script src="script.js"></script>
 <script src="music.js"></script>
+<script src="projects.js"></script>
 </body>
 </html>
