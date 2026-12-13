@@ -27,139 +27,66 @@
     --white: #ffffff;
     --selection-bg: rgba(0, 0, 128, 0.3);
     --selection-border: white;
+
+    /* Aero glass (Sky). Other colour themes below change these. */
+    --aero-glass: rgba(110, 175, 230, 0.42);
+    --aero-glass-inactive: rgba(175, 205, 230, 0.35);
+    --aero-glass-border: rgba(0, 20, 50, 0.55);
+    --aero-accent: #3399ff;
+    --aero-accent-soft: rgba(51, 153, 255, 0.25);
+    --aero-title-text: #000000;
+    --aero-title-glow: rgba(255, 255, 255, 0.95);
 }
 
-/* Pastel Pink Theme */
+/* ===== AERO GLASS COLOUR THEMES ===== */
+/* Windows Classic (data-theme="classic") uses the Windows 98 values above. */
 :root[data-theme="pink"] {
-    --desktop-bg: #f8bbd9;
-    --window-bg: #fdf2f8;
-    --window-border-light: #ffffff;
-    --window-border-dark: #ec4899;
-    --window-border-darker: #be185d;
-    --active-titlebar-start: #ec4899;
-    --active-titlebar-end: #be185d;
-    --inactive-titlebar-start: #d1d5db;
-    --inactive-titlebar-end: #9ca3af;
-    --taskbar-bg: #fdf2f8;
-    --button-bg: #fdf2f8;
-    --button-hover: #fce7f3;
-    --button-active: #f3e8ff;
-    --text-color: #000000;
-    --white: #ffffff;
-    --selection-bg: rgba(236, 72, 153, 0.3);
-    --selection-border: white;
+    --desktop-bg:
+        radial-gradient(ellipse at 15% 10%, rgba(255, 255, 255, 0.75), transparent 45%),
+        radial-gradient(ellipse at 85% 85%, rgba(255, 150, 205, 0.7), transparent 50%),
+        linear-gradient(160deg, #ffe3f1 0%, #f7a8cf 55%, #d9609d 100%);
+    --aero-glass: rgba(235, 130, 185, 0.42);
+    --aero-glass-inactive: rgba(240, 190, 215, 0.35);
+    --aero-glass-border: rgba(70, 0, 35, 0.5);
+    --aero-accent: #e0559a;
+    --aero-accent-soft: rgba(224, 85, 154, 0.25);
 }
 
-/* Cyberpunk Theme - Enhanced Effects */
-:root[data-theme="cyberpunk"] {
-    --desktop-bg: linear-gradient(135deg, #0a0a0a 0%, #1a0033 50%, #000a1a 100%);
-    --window-bg: #0d1117;
-    --window-border-light: #30363d;
-    --window-border-dark: #21262d;
-    --window-border-darker: #161b22;
-    --active-titlebar-start: #ff00ff;
-    --active-titlebar-end: #00ffff;
-    --inactive-titlebar-start: #30363d;
-    --inactive-titlebar-end: #21262d;
-    --taskbar-bg: #161b22;
-    --button-bg: #21262d;
-    --button-hover: #30363d;
-    --button-active: #484f58;
-    --text-color: #00ffff;
-    --white: #ffffff;
-    --selection-bg: rgba(255, 0, 255, 0.3);
-    --selection-border: #ff00ff;
-}
-
-/* Cyberpunk glow effects */
-:root[data-theme="cyberpunk"] .window-header {
-    box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
-    text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
-}
-
-:root[data-theme="cyberpunk"] .window {
-    box-shadow:
-            2px 2px 0px rgba(0,0,0,0.5),
-            0 0 20px rgba(255, 0, 255, 0.3),
-            inset 0 0 0 1px rgba(0, 255, 255, 0.2);
-}
-
-:root[data-theme="cyberpunk"] .taskbar {
-    box-shadow:
-            0 -2px 10px rgba(255, 0, 255, 0.3),
-            inset 0 0 0 1px rgba(0, 255, 255, 0.2);
-}
-
-:root[data-theme="cyberpunk"] .start-button:hover,
-:root[data-theme="cyberpunk"] .taskbar-item:hover {
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
-    text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
-}
-
-:root[data-theme="cyberpunk"] .icon:hover {
-    text-shadow: 0 0 8px rgba(255, 0, 255, 1);
-    transform: scale(1.05);
-    transition: all 0.2s ease;
-}
-
-:root[data-theme="cyberpunk"] .icon-text {
-    text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
-}
-
-:root[data-theme="cyberpunk"] input[type="text"],
-:root[data-theme="cyberpunk"] input[type="email"],
-:root[data-theme="cyberpunk"] textarea {
-    background: #0d1117;
-    border: 1px solid #30363d;
-    color: #00ffff;
-    box-shadow: inset 0 0 5px rgba(0, 255, 255, 0.2);
-}
-
-:root[data-theme="cyberpunk"] button:hover {
-    box-shadow: 0 0 8px rgba(255, 0, 255, 0.6);
-    text-shadow: 0 0 3px rgba(0, 255, 255, 0.8);
-}
-
-/* Lilac Theme */
 :root[data-theme="lilac"] {
-    --desktop-bg: #c8b2db;
-    --window-bg: #e6e6fa;
-    --window-border-light: #f0f0ff;
-    --window-border-dark: #9370db;
-    --window-border-darker: #663399;
-    --active-titlebar-start: #9370db;
-    --active-titlebar-end: #663399;
-    --inactive-titlebar-start: #b8b8b8;
-    --inactive-titlebar-end: #909090;
-    --taskbar-bg: #e6e6fa;
-    --button-bg: #e6e6fa;
-    --button-hover: #f0f0ff;
-    --button-active: #d8bfd8;
-    --text-color: #000000;
-    --white: #ffffff;
-    --selection-bg: rgba(147, 112, 219, 0.3);
-    --selection-border: white;
+    --desktop-bg:
+        radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.7), transparent 45%),
+        radial-gradient(ellipse at 80% 80%, rgba(150, 110, 230, 0.6), transparent 50%),
+        linear-gradient(160deg, #f1e9ff 0%, #c3a9ec 55%, #7b54c4 100%);
+    --aero-glass: rgba(160, 130, 220, 0.42);
+    --aero-glass-inactive: rgba(200, 185, 235, 0.35);
+    --aero-glass-border: rgba(35, 10, 70, 0.5);
+    --aero-accent: #8a63d2;
+    --aero-accent-soft: rgba(138, 99, 210, 0.25);
 }
 
-/* Green Theme */
 :root[data-theme="green"] {
-    --desktop-bg: #228b22;
-    --window-bg: #f0fff0;
-    --window-border-light: #ffffff;
-    --window-border-dark: #006400;
-    --window-border-darker: #004000;
-    --active-titlebar-start: #008000;
-    --active-titlebar-end: #004000;
-    --inactive-titlebar-start: #808080;
-    --inactive-titlebar-end: #606060;
-    --taskbar-bg: #f0fff0;
-    --button-bg: #f0fff0;
-    --button-hover: #f8fff8;
-    --button-active: #e0ffe0;
-    --text-color: #000000;
-    --white: #ffffff;
-    --selection-bg: rgba(0, 128, 0, 0.3);
-    --selection-border: white;
+    --desktop-bg:
+        radial-gradient(ellipse at 15% 5%, rgba(255, 255, 230, 0.9), transparent 35%),
+        linear-gradient(180deg, #c9f0ff 0%, #8fd6f5 45%, #7fd36f 62%, #2e8a3a 100%);
+    --aero-glass: rgba(95, 185, 110, 0.42);
+    --aero-glass-inactive: rgba(175, 215, 180, 0.35);
+    --aero-glass-border: rgba(0, 50, 10, 0.5);
+    --aero-accent: #2e9e47;
+    --aero-accent-soft: rgba(46, 158, 71, 0.25);
+}
+
+:root[data-theme="cyberpunk"] {
+    --desktop-bg:
+        radial-gradient(ellipse at 20% 20%, rgba(255, 43, 214, 0.45), transparent 45%),
+        radial-gradient(ellipse at 80% 75%, rgba(0, 229, 255, 0.35), transparent 50%),
+        linear-gradient(135deg, #0a0014 0%, #2a0a4a 50%, #001a2e 100%);
+    --aero-glass: rgba(30, 8, 55, 0.62);
+    --aero-glass-inactive: rgba(30, 10, 50, 0.5);
+    --aero-glass-border: rgba(255, 43, 214, 0.7);
+    --aero-accent: #ff2bd6;
+    --aero-accent-soft: rgba(255, 43, 214, 0.3);
+    --aero-title-text: #ffffff;
+    --aero-title-glow: rgba(0, 229, 255, 0.9);
 }
 
 /* ===== RESET & BASE STYLES ===== */
@@ -1283,7 +1210,7 @@ button:active, input[type="button"]:active, input[type="submit"]:active {
 }
 
 /* ===== MUSIC PLAYER: FRUTIGER AERO SKIN ===== */
-#music-window.skin-aero {
+html:not(.aero) #music-window.skin-aero {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(190, 230, 255, 0.5) 100%);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
@@ -1292,18 +1219,18 @@ button:active, input[type="button"]:active, input[type="submit"]:active {
     box-shadow: 0 10px 30px rgba(0, 60, 120, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-#music-window.skin-aero .window-header {
+html:not(.aero) #music-window.skin-aero .window-header {
     background: linear-gradient(180deg, #8fd3ff 0%, #3a9be6 48%, #1f7fd0 52%, #4fb0f2 100%);
     border-radius: 9px 9px 0 0;
     box-shadow: none;
 }
 
-#music-window.skin-aero .window-title {
+html:not(.aero) #music-window.skin-aero .window-title {
     font-family: 'Segoe UI', Tahoma, sans-serif;
     text-shadow: 0 1px 2px rgba(0, 40, 90, 0.6);
 }
 
-#music-window.skin-aero .window-button {
+html:not(.aero) #music-window.skin-aero .window-button {
     width: 18px;
     border-radius: 4px;
     border: 1px solid rgba(0, 50, 110, 0.5);
@@ -1311,7 +1238,7 @@ button:active, input[type="button"]:active, input[type="submit"]:active {
     color: #0b4f86;
 }
 
-#music-window.skin-aero .close-btn {
+html:not(.aero) #music-window.skin-aero .close-btn {
     background: linear-gradient(180deg, #ffb7a8 0%, #e8553c 50%, #cc2e14 51%, #f07258 100%);
     color: #fff;
 }
@@ -1563,5 +1490,645 @@ button:active, input[type="button"]:active, input[type="submit"]:active {
 @media (prefers-reduced-motion: reduce) {
     #music-window.skin-aero .player-bubbles {
         display: none;
+    }
+}
+
+/* ===================================================================
+   AERO THEME (Frutiger Aero / Vista-style glass)
+   Active whenever <html> has the "aero" class, which is every theme
+   except Windows Classic. Without it, the Windows 98 styles above apply.
+   =================================================================== */
+
+/* ----- Which icons and labels each look shows ----- */
+.icon-aero,
+.start-orb,
+.window-icon,
+.start-menu-user,
+.label-aero,
+.taskbar-item-icon {
+    display: none;
+}
+
+.aero .icon-classic,
+.aero .label-classic,
+.aero .start-label,
+.aero .start-button .fa-windows,
+.aero .start-menu-header .fa-windows {
+    display: none;
+}
+
+.aero .icon-aero,
+.aero .start-orb,
+.aero .window-icon,
+.aero .start-menu-user,
+.aero .taskbar-item-icon {
+    display: block;
+}
+
+.aero .label-aero {
+    display: inline;
+}
+
+/* ----- Base ----- */
+.aero body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Tahoma, Arial, sans-serif;
+    font-size: 12px;
+}
+
+.aero .crt-effect::after {
+    display: none;
+}
+
+/* ----- Desktop icons ----- */
+.aero .icon {
+    padding: 6px 4px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.aero .icon:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12));
+    border-color: rgba(255, 255, 255, 0.55);
+    outline: none;
+}
+
+.aero .icon.selected {
+    background: linear-gradient(180deg, rgba(150, 205, 255, 0.5), rgba(80, 160, 240, 0.38));
+    border-color: rgba(200, 230, 255, 0.9);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    outline: none;
+}
+
+.aero .icon-image {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 4px;
+    background: none;
+    border: none;
+}
+
+.aero .icon-image img {
+    image-rendering: auto;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.aero .icon-text {
+    font-size: 12px;
+    max-width: 80px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+/* On larger screens, icons fill columns top to bottom like a real desktop */
+@media (min-width: 769px) {
+    .aero .desktop-icons {
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        grid-auto-columns: 84px;
+        grid-template-rows: repeat(auto-fill, 92px);
+        height: calc(100vh - 60px);
+        gap: 4px 8px;
+    }
+
+    .aero .icon {
+        width: 84px;
+    }
+}
+
+/* ----- Windows: glass frame around a white content pane ----- */
+.aero .window {
+    padding: 0 7px 7px;
+    border: 1px solid var(--aero-glass-border);
+    border-radius: 8px 8px 6px 6px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0.15) 30px, rgba(255, 255, 255, 0) 60px),
+        linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, 0.16) 18%, rgba(255, 255, 255, 0.16) 24%, transparent 24%,
+                                transparent 52%, rgba(255, 255, 255, 0.1) 52%, rgba(255, 255, 255, 0.1) 55%, transparent 55%),
+        var(--aero-glass);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.aero .window.inactive {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.1) 30px, rgba(255, 255, 255, 0) 60px),
+        var(--aero-glass-inactive);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.aero .window.maximized {
+    border-radius: 0;
+}
+
+.aero .window-header,
+.aero .window.inactive .window-header {
+    height: 30px;
+    padding: 0 0 0 2px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    background: none;
+    color: var(--aero-title-text);
+}
+
+.aero .window-icon {
+    width: 16px;
+    height: 16px;
+    margin: 7px 6px 0 0;
+    flex-shrink: 0;
+}
+
+.aero .window-title {
+    flex: 1;
+    padding: 0;
+    line-height: 30px;
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--aero-title-text);
+    text-shadow: 0 0 8px var(--aero-title-glow), 0 0 3px var(--aero-title-glow);
+}
+
+.aero .window.inactive .window-title {
+    opacity: 0.75;
+}
+
+/* Caption buttons hang from the top edge, with a wide red close button */
+.aero .window-controls {
+    margin-left: auto;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-top: none;
+    border-radius: 0 0 5px 5px;
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.aero .window-button {
+    width: 26px;
+    height: 18px;
+    border: none;
+    border-left: 1px solid rgba(0, 0, 0, 0.3);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(0, 0, 0, 0.06) 50%, rgba(255, 255, 255, 0.3) 100%);
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 11px;
+    text-shadow: 0 0 3px #000, 0 1px 1px #000;
+}
+
+.aero .window-button:first-child {
+    border-left: none;
+}
+
+.aero .window-button:hover {
+    background: linear-gradient(180deg, #c4e6ff 0%, #74bcf2 45%, #2b8de0 50%, #63c4ff 100%);
+    box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+.aero .window-button:active {
+    border: none;
+    filter: brightness(0.85);
+}
+
+.aero .close-btn {
+    width: 44px;
+    background: linear-gradient(180deg, #eab0a1 0%, #d57b65 45%, #c2391b 50%, #d85d3f 100%);
+}
+
+.aero .close-btn:hover {
+    background: linear-gradient(180deg, #ffc0ad 0%, #f28a6e 45%, #e8400f 50%, #ff7a52 100%) !important;
+    box-shadow: inset 0 0 8px rgba(255, 220, 200, 0.7), 0 0 10px rgba(255, 80, 40, 0.8);
+}
+
+.aero .window-content {
+    height: calc(100% - 30px);
+    margin: 0;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.45);
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    color: #1e1e1e;
+}
+
+.aero .window-content h3 {
+    margin-bottom: 6px;
+    font-size: 16px;
+    font-weight: normal;
+    color: #1e3287;
+}
+
+.aero .window-content h4 {
+    font-weight: 600;
+    color: #1e3287;
+}
+
+.aero .window-content a {
+    color: #0066cc;
+}
+
+/* Resize grip */
+.aero .window::after {
+    right: 10px;
+    bottom: 10px;
+    width: 12px;
+    height: 12px;
+    border: none;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.35) 1px, transparent 1.6px) 0 0 / 4px 4px;
+}
+
+/* ----- Taskbar: dark glass ----- */
+.aero .taskbar {
+    height: 40px;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: none;
+    background: linear-gradient(180deg, rgba(90, 100, 115, 0.72) 0%, rgba(35, 40, 50, 0.82) 48%, rgba(5, 8, 12, 0.88) 52%, rgba(15, 20, 28, 0.9) 100%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="cyberpunk"].aero .taskbar {
+    border-top-color: rgba(255, 43, 214, 0.8);
+    box-shadow: 0 -2px 12px rgba(255, 43, 214, 0.4);
+}
+
+/* Start orb, which pokes out above the taskbar */
+.aero .start-button,
+.aero .start-button:hover,
+.aero .start-button.active {
+    width: 54px;
+    height: 40px;
+    margin: 0 4px 0 2px;
+    padding: 0;
+    justify-content: center;
+    background: none;
+    border: none;
+}
+
+.aero .start-orb {
+    width: 44px;
+    height: 44px;
+    margin-top: -6px;
+    transition: filter 0.2s;
+}
+
+.aero .start-button:hover .start-orb {
+    filter: brightness(1.12) drop-shadow(0 0 8px rgba(120, 200, 255, 0.95));
+}
+
+.aero .start-button.active .start-orb {
+    filter: brightness(0.9) drop-shadow(0 0 6px rgba(120, 200, 255, 0.8));
+}
+
+.aero .taskbar-items {
+    align-items: center;
+    gap: 4px;
+}
+
+.aero .taskbar-item {
+    height: 32px;
+    max-width: 170px;
+    gap: 6px;
+    padding: 0 10px;
+    border: 1px solid rgba(0, 0, 0, 0.6);
+    border-radius: 3px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(0, 0, 0, 0.1) 51%, rgba(255, 255, 255, 0.06) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-size: 12px;
+    text-shadow: 0 1px 2px #000;
+    transition: background 0.15s, box-shadow 0.15s;
+}
+
+.aero .taskbar-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.aero .taskbar-item:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.04) 51%, rgba(255, 255, 255, 0.15) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), 0 0 8px var(--aero-accent-soft);
+}
+
+.aero .taskbar-item.active {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(0, 0, 0, 0.05) 51%, rgba(255, 255, 255, 0.15) 100%),
+        var(--aero-accent-soft);
+    border-color: rgba(0, 0, 0, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 0 10px var(--aero-accent-soft);
+}
+
+.aero .taskbar-item-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.aero .clock {
+    height: 40px;
+    margin: 0;
+    padding: 0 14px;
+    border: none;
+    border-left: 1px solid rgba(0, 0, 0, 0.5);
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.15);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 12px;
+    color: #fff;
+    text-shadow: 0 1px 2px #000;
+}
+
+/* ----- Start menu: dark glass with a white program list ----- */
+.aero .start-menu {
+    bottom: 40px;
+    left: 2px;
+    width: 280px;
+    padding: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.65);
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(180deg, rgba(75, 85, 100, 0.86), rgba(15, 20, 28, 0.93));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.aero .start-menu-header {
+    gap: 10px;
+    padding: 2px 4px 8px;
+    background: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 1px 3px #000;
+}
+
+.aero .start-menu-user {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.aero .start-menu-items {
+    padding: 4px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+}
+
+.aero .start-menu-item {
+    gap: 10px;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #1e1e1e;
+}
+
+.aero .start-menu-item:hover {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.15)),
+        var(--aero-accent-soft);
+    border-color: var(--aero-accent);
+    color: #000;
+}
+
+.aero .start-menu-item img {
+    width: 32px;
+    height: 32px;
+    image-rendering: auto;
+}
+
+.aero .start-menu-separator {
+    margin: 4px 6px;
+    background: #d5dfe5;
+    border-top: none;
+}
+
+/* ----- Buttons and form fields (the music player keeps its own) ----- */
+.aero button:not([class*="player-"]),
+.aero input[type="button"],
+.aero input[type="submit"],
+.aero .dialog-button {
+    padding: 4px 14px;
+    border: 1px solid #707070;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #f2f2f2 0%, #ebebeb 49%, #dddddd 50%, #cfcfcf 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 12px;
+    color: #000;
+}
+
+.aero button:not([class*="player-"]):hover,
+.aero input[type="button"]:hover,
+.aero input[type="submit"]:hover,
+.aero .dialog-button:hover {
+    border-color: #3c7fb1;
+    background: linear-gradient(180deg, #eaf6fd 0%, #d9f0fc 49%, #bee6fd 50%, #a7d9f5 100%);
+}
+
+.aero button:not([class*="player-"]):active,
+.aero input[type="button"]:active,
+.aero input[type="submit"]:active,
+.aero .dialog-button:active {
+    border: 1px solid #2c628b;
+    background: linear-gradient(180deg, #e5f4fc 0%, #c4e5f6 49%, #98d1ef 50%, #68b3db 100%);
+}
+
+.aero input[type="text"],
+.aero input[type="email"],
+.aero textarea {
+    border: 1px solid #abadb3;
+    border-radius: 2px;
+    background: #fff;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 12px;
+    color: #000;
+}
+
+.aero input[type="text"]:focus,
+.aero input[type="email"]:focus,
+.aero textarea:focus {
+    outline: none;
+    border-color: #3d7bad;
+}
+
+.aero input[type="radio"] {
+    accent-color: var(--aero-accent);
+}
+
+/* ----- Scrollbars ----- */
+.aero ::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+.aero ::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border: none;
+    border-left: 1px solid #e3e3e3;
+}
+
+.aero ::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #f6f6f6, #dcdcdc);
+    border: 1px solid #9ea5ad;
+    border-radius: 3px;
+}
+
+.aero ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #e3f4fc, #b9e0f6);
+    border-color: #3c7fb1;
+}
+
+.aero ::-webkit-scrollbar-button {
+    display: none;
+}
+
+/* ----- Themes window (both looks) ----- */
+.theme-options {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 8px 0 10px;
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 6px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.aero .theme-option:hover {
+    background: var(--aero-accent-soft);
+    border-color: var(--aero-accent);
+}
+
+.theme-swatch {
+    width: 22px;
+    height: 14px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    border-radius: 3px;
+}
+
+.theme-preview-box {
+    margin-bottom: 10px;
+}
+
+#theme-preview {
+    position: relative;
+    height: 110px;
+    overflow: hidden;
+    border: 1px solid #808080;
+}
+
+#preview-desktop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+#preview-window {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    width: 150px;
+    padding: 0 4px 4px;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 5px 5px 3px 3px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+#preview-titlebar {
+    padding: 3px 2px;
+    font-size: 10px;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+#preview-content {
+    padding: 4px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    border-radius: 2px;
+    font-size: 9px;
+    color: #000;
+}
+
+#preview-button {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 1px 8px;
+    border: 1px solid #707070;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #f2f2f2 49%, #dddddd 50%);
+    font-size: 9px;
+}
+
+.preview-classic #preview-window {
+    padding: 0;
+    border: 2px outset #c0c0c0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.preview-classic #preview-titlebar {
+    padding: 2px 4px;
+    background: linear-gradient(90deg, #000080, #0040c0);
+    font-weight: bold;
+    text-shadow: none;
+}
+
+.preview-classic #preview-content {
+    background: #c0c0c0;
+    border: none;
+    border-radius: 0;
+}
+
+.preview-classic #preview-button {
+    border: 1px outset #c0c0c0;
+    border-radius: 0;
+    background: #c0c0c0;
+}
+
+/* ----- Aero on phones: bigger touch targets ----- */
+@media (max-width: 768px) {
+    .aero .window-header,
+    .aero .window.inactive .window-header {
+        height: 36px;
+    }
+
+    .aero .window-title {
+        line-height: 36px;
+    }
+
+    .aero .window-icon {
+        margin-top: 10px;
+    }
+
+    .aero .window-button {
+        width: 36px;
+        height: 26px;
+        font-size: 14px;
+    }
+
+    .aero .close-btn {
+        width: 50px;
+    }
+
+    .aero .window-content {
+        height: calc(100% - 36px);
+    }
+
+    .aero .icon {
+        width: 76px;
+    }
+
+    .aero .icon-image {
+        width: 40px;
+        height: 40px;
     }
 }

@@ -11,6 +11,22 @@ let draggedElement = null;
 let offset = { x: 0, y: 0 };
 let selectedIcon = null;
 
+// Height of the taskbar as currently drawn (it differs between themes and screen sizes)
+function getTaskbarHeight() {
+    const taskbar = document.querySelector('.taskbar');
+    return taskbar ? taskbar.offsetHeight : 28;
+}
+
+// Small icon shown next to each window's name on the taskbar
+const windowIcons = {
+    'about': 'vista-icons/about-16.png',
+    'projects': 'vista-icons/projects-16.png',
+    'calculator': 'vista-icons/calculator-16.png',
+    'themes': 'vista-icons/themes-16.png',
+    'notepad': 'vista-icons/notepad-16.png',
+    'music': 'vista-icons/music-16.png'
+};
+
 let calcExpression = '';
 let calcDisplay = '0';
 
@@ -81,7 +97,7 @@ function maximizeWindow(windowId) {
 
         windowEl.classList.add('maximized');
         windowEl.style.width = '100vw';
-        windowEl.style.height = 'calc(100vh - 28px)';
+        windowEl.style.height = (window.innerHeight - getTaskbarHeight()) + 'px';
         windowEl.style.top = '0';
         windowEl.style.left = '0';
     }
@@ -119,7 +135,16 @@ function addToTaskbar(windowId) {
     const item = document.createElement('div');
     item.className = 'taskbar-item';
     item.setAttribute('data-window', windowId);
-    item.textContent = getWindowTitle(windowId);
+    if (windowIcons[windowId]) {
+        const icon = document.createElement('img');
+        icon.className = 'taskbar-item-icon';
+        icon.src = windowIcons[windowId];
+        icon.alt = '';
+        item.appendChild(icon);
+    }
+    const label = document.createElement('span');
+    label.textContent = getWindowTitle(windowId);
+    item.appendChild(label);
     item.onclick = () => toggleWindow(windowId);
 
     taskbarItems.appendChild(item);
@@ -185,7 +210,7 @@ function closeStartMenu() {
 
 function showShutdownDialog() {
     closeStartMenu();
-    alert('Thanks for visiting my Windows 98 website!\n\nThis is just a demo shutdown dialog.');
+    alert('Thanks for visiting my website!\n\nThis is just a demo shutdown dialog.');
 }
 
 function calcInput(value) {
@@ -250,7 +275,7 @@ function initDragAndDrop() {
             const y = e.clientY - offset.y;
 
             const maxX = window.innerWidth - draggedElement.offsetWidth;
-            const maxY = window.innerHeight - draggedElement.offsetHeight - 28;
+            const maxY = window.innerHeight - draggedElement.offsetHeight - getTaskbarHeight();
 
             draggedElement.style.left = Math.max(0, Math.min(x, maxX)) + 'px';
             draggedElement.style.top = Math.max(0, Math.min(y, maxY)) + 'px';
@@ -353,7 +378,7 @@ function centerAboutWindow() {
     const aboutEl = document.getElementById('about-window');
     if (!aboutEl) return;
 
-    const taskbarHeight = 28;
+    const taskbarHeight = getTaskbarHeight();
     const availableHeight = window.innerHeight - taskbarHeight;
     const width = Math.min(800, Math.round(window.innerWidth * 0.7));
     const height = Math.min(600, Math.round(availableHeight * 0.8));
@@ -379,41 +404,43 @@ function centerAboutWindow() {
 let currentPreviewTheme = 'default';
 let appliedTheme = 'default';
 
+// Preview colours for the Themes window. The real styling lives in style.css.
 const themes = {
     default: {
-        desktop: "#008080 url('win98-icons/png/windows_xp_14.jpg') center / cover no-repeat",
-        window: '#c0c0c0',
-        titlebar: 'linear-gradient(90deg, #000080 0%, #0040c0 100%)',
-        text: '#000000',
-        button: '#c0c0c0'
+        desktop: "#3a9be6 url('win98-icons/png/windows_xp_14.jpg') center / cover no-repeat",
+        glass: 'rgba(120, 185, 235, 0.75)',
+        titleText: '#000000',
+        aero: true
     },
     pink: {
-        desktop: '#f8bbd9',
-        window: '#fdf2f8',
-        titlebar: 'linear-gradient(90deg, #ec4899 0%, #be185d 100%)',
-        text: '#000000',
-        button: '#fdf2f8'
-    },
-    cyberpunk: {
-        desktop: 'linear-gradient(135deg, #0a0a0a 0%, #1a0033 50%, #000a1a 100%)',
-        window: '#0d1117',
-        titlebar: 'linear-gradient(90deg, #ff00ff 0%, #00ffff 100%)',
-        text: '#00ffff',
-        button: '#21262d'
+        desktop: 'linear-gradient(160deg, #ffe3f1 0%, #f7a8cf 55%, #d9609d 100%)',
+        glass: 'rgba(240, 140, 190, 0.75)',
+        titleText: '#000000',
+        aero: true
     },
     lilac: {
-        desktop: '#c8b2db',
-        window: '#e6e6fa',
-        titlebar: 'linear-gradient(90deg, #9370db 0%, #663399 100%)',
-        text: '#000000',
-        button: '#e6e6fa'
+        desktop: 'linear-gradient(160deg, #f1e9ff 0%, #c3a9ec 55%, #7b54c4 100%)',
+        glass: 'rgba(170, 140, 225, 0.75)',
+        titleText: '#000000',
+        aero: true
     },
     green: {
-        desktop: '#228b22',
-        window: '#f0fff0',
-        titlebar: 'linear-gradient(90deg, #008000 0%, #004000 100%)',
-        text: '#000000',
-        button: '#f0fff0'
+        desktop: 'linear-gradient(170deg, #c9f0ff 0%, #8fd6f5 40%, #6cc86a 70%, #2e8a3a 100%)',
+        glass: 'rgba(110, 195, 125, 0.75)',
+        titleText: '#000000',
+        aero: true
+    },
+    cyberpunk: {
+        desktop: 'linear-gradient(135deg, #0a0014 0%, #2a0a4a 50%, #001a2e 100%)',
+        glass: 'rgba(40, 15, 70, 0.85)',
+        titleText: '#ffffff',
+        aero: true
+    },
+    classic: {
+        desktop: "#008080 url('win98-icons/png/windows_xp_14.jpg') center / cover no-repeat",
+        glass: '#c0c0c0',
+        titleText: '#ffffff',
+        aero: false
     }
 };
 
@@ -424,23 +451,13 @@ function previewTheme(themeName) {
 
 function updateThemePreview(themeName) {
     const theme = themes[themeName];
-    const previewDesktop = document.getElementById('preview-desktop');
-    const previewWindow = document.getElementById('preview-window');
-    const previewTitlebar = document.getElementById('preview-titlebar');
-    const previewContent = document.getElementById('preview-content');
-    const previewButton = document.getElementById('preview-button');
+    const preview = document.getElementById('theme-preview');
+    if (!theme || !preview) return;
 
-    if (theme && previewDesktop && previewWindow && previewTitlebar && previewContent && previewButton) {
-        previewDesktop.style.background = theme.desktop;
-        previewWindow.style.background = theme.window;
-        previewWindow.style.borderColor = theme.window;
-        previewTitlebar.style.background = theme.titlebar;
-        previewContent.style.background = theme.window;
-        previewContent.style.color = theme.text;
-        previewButton.style.background = theme.button;
-        previewButton.style.borderColor = theme.button;
-        previewButton.style.color = theme.text;
-    }
+    preview.classList.toggle('preview-classic', !theme.aero);
+    document.getElementById('preview-desktop').style.background = theme.desktop;
+    document.getElementById('preview-window').style.background = theme.glass;
+    document.getElementById('preview-titlebar').style.color = theme.titleText;
 }
 
 function applyCurrentTheme() {
@@ -457,6 +474,10 @@ function changeTheme(themeName) {
     } else {
         root.setAttribute('data-theme', themeName);
     }
+    // Every theme except Windows Classic uses the Aero glass look
+    root.classList.toggle('aero', themeName !== 'classic');
+
+    try { localStorage.setItem('siteTheme', themeName); } catch (e) { /* storage blocked */ }
 }
 
 function resetTheme() {
@@ -467,3 +488,20 @@ function resetTheme() {
 
     document.getElementById('default-theme').checked = true;
 }
+
+// Restore the visitor's theme from their last visit
+(function restoreTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem('siteTheme'); } catch (e) { /* storage blocked */ }
+    if (!saved || !themes[saved]) {
+        updateThemePreview('default');
+        return;
+    }
+
+    changeTheme(saved);
+    appliedTheme = saved;
+    currentPreviewTheme = saved;
+    const radio = document.getElementById(saved + '-theme');
+    if (radio) radio.checked = true;
+    updateThemePreview(saved);
+})();
