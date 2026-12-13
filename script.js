@@ -21,6 +21,9 @@ function getTaskbarHeight() {
 const windowIcons = {
     'about': 'vista-icons/about-16.png',
     'projects': 'vista-icons/projects-16.png',
+    'artwork': 'vista-icons/artwork-16.png',
+    'photos': 'vista-icons/photos-16.png',
+    'videos': 'vista-icons/videos-16.png',
     'calculator': 'vista-icons/calculator-16.png',
     'themes': 'vista-icons/themes-16.png',
     'notepad': 'vista-icons/notepad-16.png',
@@ -55,6 +58,11 @@ function closeWindow(windowId) {
     windowEl.classList.remove('visible', 'active');
     windowEl.classList.add('inactive');
     openWindows.delete(windowId);
+
+    // Closing a gallery stops any video that's playing in it
+    if (typeof closeGalleryViewer === 'function') {
+        closeGalleryViewer(windowId);
+    }
     removeFromTaskbar(windowId);
 
     if (openWindows.size > 0) {
@@ -173,6 +181,9 @@ function getWindowTitle(windowId) {
     const titles = {
         'about': 'About Me',
         'projects': 'My Projects',
+        'artwork': 'My Artwork',
+        'photos': 'My Photos',
+        'videos': 'My Videos',
         'calculator': 'Calculator',
         'themes': 'Display Properties',
         'notepad': 'Notepad',

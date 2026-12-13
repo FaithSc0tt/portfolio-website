@@ -38,7 +38,7 @@
         </div>
 
         <!-- Icon 3: Artwork -->
-        <div class="icon" onclick="openWindow('projects')">
+        <div class="icon" onclick="openWindow('artwork')">
             <div class="icon-image">
                 <img class="icon-aero" src="vista-icons/artwork-48.png" alt="My Artwork">
                 <img class="icon-classic" src="win98-icons/png/paint_file-0.png" alt="">
@@ -47,7 +47,7 @@
         </div>
 
         <!-- Icon 4: Photos -->
-        <div class="icon" onclick="openWindow('projects')">
+        <div class="icon" onclick="openWindow('photos')">
             <div class="icon-image">
                 <img class="icon-aero" src="vista-icons/photos-48.png" alt="My Photos">
                 <img class="icon-classic" src="win98-icons/png/camera-0.png" alt="">
@@ -56,7 +56,7 @@
         </div>
 
         <!-- Icon 5: Videos-->
-        <div class="icon" onclick="openWindow('projects')">
+        <div class="icon" onclick="openWindow('videos')">
             <div class="icon-image">
                 <img class="icon-aero" src="vista-icons/videos-48.png" alt="My Videos">
                 <img class="icon-classic" src="win98-icons/png/camera_vid_ms.png" alt="">
@@ -181,6 +181,9 @@
                     <div class="explorer-nav-title">Favorite Links</div>
                     <a href="#" onclick="openWindow('about'); return false;"><img src="vista-icons/about-16.png" alt=""> About Me</a>
                     <a href="#" class="current" onclick="return false;"><img src="vista-icons/projects-16.png" alt=""> My Projects</a>
+                    <a href="#" onclick="openWindow('artwork'); return false;"><img src="vista-icons/artwork-16.png" alt=""> My Artwork</a>
+                    <a href="#" onclick="openWindow('photos'); return false;"><img src="vista-icons/photos-16.png" alt=""> My Photos</a>
+                    <a href="#" onclick="openWindow('videos'); return false;"><img src="vista-icons/videos-16.png" alt=""> My Videos</a>
                     <a href="#" onclick="openWindow('music'); return false;"><img src="vista-icons/music-16.png" alt=""> My Music</a>
                     <a href="https://github.com/FaithSc0tt" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
                 </nav>
@@ -200,6 +203,48 @@
                 <button id="explorer-details-open" onclick="openSelectedProject()" disabled>Open on GitHub</button>
             </div>
         </div>
+    </div>
+
+    <!-- My Artwork Window (contents built by gallery.js) -->
+    <div class="window" id="artwork-window" style="top: 70px; left: 190px; width: 640px; height: 460px;">
+        <div class="window-header">
+            <img class="window-icon" src="vista-icons/artwork-16.png" alt="">
+            <span class="window-title">My Artwork</span>
+            <div class="window-controls">
+                <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('artwork')">_</a>
+                <a href="#" class="window-button maximize-btn" onclick="maximizeWindow('artwork')">□</a>
+                <a href="#" class="window-button close-btn" onclick="closeWindow('artwork')">×</a>
+            </div>
+        </div>
+        <div class="window-content"></div>
+    </div>
+
+    <!-- My Photos Window (contents built by gallery.js) -->
+    <div class="window" id="photos-window" style="top: 90px; left: 230px; width: 640px; height: 460px;">
+        <div class="window-header">
+            <img class="window-icon" src="vista-icons/photos-16.png" alt="">
+            <span class="window-title">My Photos</span>
+            <div class="window-controls">
+                <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('photos')">_</a>
+                <a href="#" class="window-button maximize-btn" onclick="maximizeWindow('photos')">□</a>
+                <a href="#" class="window-button close-btn" onclick="closeWindow('photos')">×</a>
+            </div>
+        </div>
+        <div class="window-content"></div>
+    </div>
+
+    <!-- My Videos Window (contents built by gallery.js) -->
+    <div class="window" id="videos-window" style="top: 110px; left: 270px; width: 640px; height: 460px;">
+        <div class="window-header">
+            <img class="window-icon" src="vista-icons/videos-16.png" alt="">
+            <span class="window-title">My Videos</span>
+            <div class="window-controls">
+                <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('videos')">_</a>
+                <a href="#" class="window-button maximize-btn" onclick="maximizeWindow('videos')">□</a>
+                <a href="#" class="window-button close-btn" onclick="closeWindow('videos')">×</a>
+            </div>
+        </div>
+        <div class="window-content"></div>
     </div>
 
     <!-- Calculator Window -->
@@ -446,6 +491,21 @@ Try typing something!</textarea>
             <img class="icon-classic" src="win98-icons/png/directory_open_file_mydocs-4.png" alt="">
             My Projects
         </div>
+        <div class="start-menu-item" onclick="openWindow('artwork')">
+            <img class="icon-aero" src="vista-icons/artwork-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/paint_file-4.png" alt="">
+            My Artwork
+        </div>
+        <div class="start-menu-item" onclick="openWindow('photos')">
+            <img class="icon-aero" src="vista-icons/photos-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/camera-2.png" alt="">
+            My Photos
+        </div>
+        <div class="start-menu-item" onclick="openWindow('videos')">
+            <img class="icon-aero" src="vista-icons/videos-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/camera_vid-1.png" alt="">
+            My Videos
+        </div>
         <div class="start-menu-item" onclick="openWindow('music')">
             <img class="icon-aero" src="vista-icons/music-32.png" alt="">
             <img class="icon-classic" src="win98-icons/png/cd_audio_cd-1.png" alt="">
@@ -480,5 +540,6 @@ Try typing something!</textarea>
 <script src="script.js"></script>
 <script src="music.js"></script>
 <script src="projects.js"></script>
+<script src="gallery.js"></script>
 </body>
 </html>
