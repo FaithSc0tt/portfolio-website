@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="aero">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Windows 98 Style Website Template</title>
+    <title>Homepage</title>
     <!--
-        Windows 98 Style Website Template
         Based on the original Windows template from HTML5-Templates.com
         Original: https://html5-templates.com/preview/windows.html
     -->
@@ -23,7 +22,8 @@
         <!-- Icon 1: About -->
         <div class="icon" onclick="openWindow('about')">
             <div class="icon-image">
-                <img src="win98-icons/png/computer_explorer-2.png" alt="About Me">
+                <img class="icon-aero" src="vista-icons/about-48.png" alt="About Me">
+                <img class="icon-classic" src="win98-icons/png/computer_explorer-2.png" alt="">
             </div>
             <span class="icon-text">About Me</span>
         </div>
@@ -31,39 +31,44 @@
         <!-- Icon 2: Projects -->
         <div class="icon" onclick="openWindow('projects')">
             <div class="icon-image">
-                <img src="win98-icons/png/directory_open_file_mydocs-2.png" alt="My Projects">
+                <img class="icon-aero" src="vista-icons/projects-48.png" alt="My Projects">
+                <img class="icon-classic" src="win98-icons/png/directory_open_file_mydocs-2.png" alt="">
             </div>
             <span class="icon-text">My Projects</span>
         </div>
 
         <!-- Icon 3: Artwork -->
-        <div class="icon" onclick="openWindow('projects')">
+        <div class="icon" onclick="openWindow('artwork')">
             <div class="icon-image">
-                <img src="win98-icons/png/paint_file-0.png" alt="My Artwork">
+                <img class="icon-aero" src="vista-icons/artwork-48.png" alt="My Artwork">
+                <img class="icon-classic" src="win98-icons/png/paint_file-0.png" alt="">
             </div>
             <span class="icon-text">My Artwork</span>
         </div>
 
         <!-- Icon 4: Photos -->
-        <div class="icon" onclick="openWindow('projects')">
+        <div class="icon" onclick="openWindow('photos')">
             <div class="icon-image">
-                <img src="win98-icons/png/camera-0.png" alt="My Photos">
+                <img class="icon-aero" src="vista-icons/photos-48.png" alt="My Photos">
+                <img class="icon-classic" src="win98-icons/png/camera-0.png" alt="">
             </div>
             <span class="icon-text">My Photos</span>
         </div>
 
         <!-- Icon 5: Videos-->
-        <div class="icon" onclick="openWindow('projects')">
+        <div class="icon" onclick="openWindow('videos')">
             <div class="icon-image">
-                <img src="win98-icons/png/camera_vid_ms.png" alt="My Videos">
+                <img class="icon-aero" src="vista-icons/videos-48.png" alt="My Videos">
+                <img class="icon-classic" src="win98-icons/png/camera_vid_ms.png" alt="">
             </div>
             <span class="icon-text">My Videos</span>
         </div>
 
         <!-- Icon 6: Music -->
-        <div class="icon" onclick="openWindow('projects')">
+        <div class="icon" onclick="openWindow('music')">
             <div class="icon-image">
-                <img src="win98-icons/png/cd_audio_cd-1.png" alt="My Music">
+                <img class="icon-aero" src="vista-icons/music-48.png" alt="My Music">
+                <img class="icon-classic" src="win98-icons/png/cd_audio_cd-1.png" alt="">
             </div>
             <span class="icon-text">My Music</span>
         </div>
@@ -71,7 +76,8 @@
         <!-- Icon 7: Calculator -->
         <div class="icon" onclick="openWindow('calculator')">
             <div class="icon-image">
-                <img src="win98-icons/png/calculator-0.png" alt="Calculator">
+                <img class="icon-aero" src="vista-icons/calculator-48.png" alt="Calculator">
+                <img class="icon-classic" src="win98-icons/png/calculator-0.png" alt="">
             </div>
             <span class="icon-text">Calculator</span>
         </div>
@@ -79,7 +85,8 @@
         <!-- Icon 8: Themes -->
         <div class="icon" onclick="openWindow('themes')">
             <div class="icon-image">
-                <img src="win98-icons/png/themes-2.png" alt="Themes">
+                <img class="icon-aero" src="vista-icons/themes-48.png" alt="Themes">
+                <img class="icon-classic" src="win98-icons/png/themes-2.png" alt="">
             </div>
             <span class="icon-text">Themes</span>
         </div>
@@ -87,7 +94,8 @@
         <!-- Icon 9: Notepad -->
         <div class="icon" onclick="openWindow('notepad')">
             <div class="icon-image">
-                <img src="win98-icons/png/notepad_1-0.png" alt="Notepad">
+                <img class="icon-aero" src="vista-icons/notepad-48.png" alt="Notepad">
+                <img class="icon-classic" src="win98-icons/png/notepad_1-0.png" alt="">
             </div>
             <span class="icon-text">Notepad</span>
         </div>
@@ -98,6 +106,7 @@
     <!-- About Window -->
     <div class="window" id="about-window" style="top: 50px; left: 100px; width: 450px; height: 350px;">
         <div class="window-header">
+            <img class="window-icon" src="vista-icons/about-16.png" alt="">
             <span class="window-title">About Me</span>
             <div class="window-controls">
                 <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('about')">_</a>
@@ -106,15 +115,17 @@
             </div>
         </div>
         <div class="window-content">
-            <h3>Welcome to My Windows 98 Style Website!</h3>
-            <p>This nostalgic website brings back the classic Windows 98 interface that we all remember - back when the internet was fun.</p>
+            <h3>Welcome to My Personal Site!</h3>
+            <p>This nostalgic website brings back the early 2000s Windows Vista interface that we all remember - back when the internet was fun.</p><br>
+            <p>When I think back to the time when I enjoyed exploring the internet and actually had fun, this theme is what comes to mind. Throughout this site, I've tried to capture that feeling.</p>
+            <p>Enough with the flat, soulless modern UI. Long live Frutiger Aero and websites with actual personality! I yearn to go back to a time when the internet felt alive.</p>
             <br>
             <p>Double-click on desktop icons to open applications, or use the Start menu to navigate.</p>
             <br>
             <p><strong>About Me:</strong></p>
             <ul>
-                <li>Hi, I'm Faith</li>
-                <li>I'm an English Literature Graduate working in Financial Services</li>
+                <li>Hi, I'm Faith.</li>
+                <li>I'm an English Literature Graduate working in Financial Services.</li>
                 <li>Currently, I'm on a technology graduate scheme and working as a Data Engineer! Previously, I've also worked in both Solution & Data Architecture as 6 month placements.</li>
                 <div style="margin: 20px 0;">
                     <h4>Find Me Online:</h4>
@@ -127,8 +138,9 @@
     </div>
 
     <!-- Projects Window -->
-    <div class="window" id="projects-window" style="top: 80px; left: 150px; width: 500px; height: 400px;">
+    <div class="window" id="projects-window" style="top: 80px; left: 150px; width: 640px; height: 440px;">
         <div class="window-header">
+            <img class="window-icon" src="vista-icons/projects-16.png" alt="">
             <span class="window-title">My Projects</span>
             <div class="window-controls">
                 <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('projects')">_</a>
@@ -136,16 +148,109 @@
                 <a href="#" class="window-button close-btn" onclick="closeWindow('projects')">×</a>
             </div>
         </div>
-        <div class="window-content" style="padding: 0;">
-            <iframe src="https://example.com" width="100%" height="100%" frameborder="0" style="border: none;">
-                <p>Your browser does not support iframes. Please visit <a href="https://example.com">example.com</a> directly.</p>
-            </iframe>
+        <div class="window-content explorer">
+            <!-- Address bar: back/forward, breadcrumb, search -->
+            <div class="explorer-addressbar">
+                <button class="explorer-nav-btn" disabled aria-label="Back">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5V3z"/></svg>
+                </button>
+                <button class="explorer-nav-btn" disabled aria-label="Forward">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5V3z"/></svg>
+                </button>
+                <div class="explorer-address">
+                    <img src="vista-icons/projects-16.png" alt="">
+                    <span>Faith</span>
+                    <span class="explorer-crumb-sep">&#9654;</span>
+                    <span>My Projects</span>
+                </div>
+                <div class="explorer-search">
+                    <input type="text" placeholder="Search" aria-label="Search projects" oninput="renderProjects(this.value)">
+                </div>
+            </div>
+
+            <!-- Command bar -->
+            <div class="explorer-toolbar">
+                <button class="explorer-tool" id="explorer-open-btn" onclick="openSelectedProject()" disabled>Open on GitHub</button>
+                <a class="explorer-tool" href="https://github.com/FaithSc0tt" target="_blank" rel="noopener noreferrer">All my repositories</a>
+                <span class="explorer-count" id="explorer-count"></span>
+            </div>
+
+            <div class="explorer-body">
+                <!-- Navigation pane -->
+                <nav class="explorer-nav" aria-label="Favorite links">
+                    <div class="explorer-nav-title">Favorite Links</div>
+                    <a href="#" onclick="openWindow('about'); return false;"><img src="vista-icons/about-16.png" alt=""> About Me</a>
+                    <a href="#" class="current" onclick="return false;"><img src="vista-icons/projects-16.png" alt=""> My Projects</a>
+                    <a href="#" onclick="openWindow('artwork'); return false;"><img src="vista-icons/artwork-16.png" alt=""> My Artwork</a>
+                    <a href="#" onclick="openWindow('photos'); return false;"><img src="vista-icons/photos-16.png" alt=""> My Photos</a>
+                    <a href="#" onclick="openWindow('videos'); return false;"><img src="vista-icons/videos-16.png" alt=""> My Videos</a>
+                    <a href="#" onclick="openWindow('music'); return false;"><img src="vista-icons/music-16.png" alt=""> My Music</a>
+                    <a href="https://github.com/FaithSc0tt" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                </nav>
+
+                <!-- Project folders (filled in by projects.js) -->
+                <div class="explorer-main" id="explorer-items" role="listbox" aria-label="Projects"></div>
+            </div>
+
+            <!-- Details pane -->
+            <div class="explorer-details">
+                <img src="vista-icons/folder-48.png" alt="">
+                <div class="explorer-details-text">
+                    <div class="explorer-details-name" id="explorer-details-name"></div>
+                    <div class="explorer-details-desc" id="explorer-details-desc"></div>
+                    <div class="explorer-details-meta" id="explorer-details-meta"></div>
+                </div>
+                <button id="explorer-details-open" onclick="openSelectedProject()" disabled>Open on GitHub</button>
+            </div>
         </div>
+    </div>
+
+    <!-- My Artwork Window (contents built by gallery.js) -->
+    <div class="window" id="artwork-window" style="top: 70px; left: 190px; width: 640px; height: 460px;">
+        <div class="window-header">
+            <img class="window-icon" src="vista-icons/artwork-16.png" alt="">
+            <span class="window-title">My Artwork</span>
+            <div class="window-controls">
+                <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('artwork')">_</a>
+                <a href="#" class="window-button maximize-btn" onclick="maximizeWindow('artwork')">□</a>
+                <a href="#" class="window-button close-btn" onclick="closeWindow('artwork')">×</a>
+            </div>
+        </div>
+        <div class="window-content"></div>
+    </div>
+
+    <!-- My Photos Window (contents built by gallery.js) -->
+    <div class="window" id="photos-window" style="top: 90px; left: 230px; width: 640px; height: 460px;">
+        <div class="window-header">
+            <img class="window-icon" src="vista-icons/photos-16.png" alt="">
+            <span class="window-title">My Photos</span>
+            <div class="window-controls">
+                <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('photos')">_</a>
+                <a href="#" class="window-button maximize-btn" onclick="maximizeWindow('photos')">□</a>
+                <a href="#" class="window-button close-btn" onclick="closeWindow('photos')">×</a>
+            </div>
+        </div>
+        <div class="window-content"></div>
+    </div>
+
+    <!-- My Videos Window (contents built by gallery.js) -->
+    <div class="window" id="videos-window" style="top: 110px; left: 270px; width: 640px; height: 460px;">
+        <div class="window-header">
+            <img class="window-icon" src="vista-icons/videos-16.png" alt="">
+            <span class="window-title">My Videos</span>
+            <div class="window-controls">
+                <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('videos')">_</a>
+                <a href="#" class="window-button maximize-btn" onclick="maximizeWindow('videos')">□</a>
+                <a href="#" class="window-button close-btn" onclick="closeWindow('videos')">×</a>
+            </div>
+        </div>
+        <div class="window-content"></div>
     </div>
 
     <!-- Calculator Window -->
     <div class="window" id="calculator-window" style="top: 80px; left: 150px; width: 200px; height: 300px;">
         <div class="window-header">
+            <img class="window-icon" src="vista-icons/calculator-16.png" alt="">
             <span class="window-title">Calculator</span>
             <div class="window-controls">
                 <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('calculator')">_</a>
@@ -185,6 +290,7 @@
     <!-- Themes Window -->
     <div class="window" id="themes-window" style="top: 110px; left: 200px; width: 350px; height: 400px;">
         <div class="window-header">
+            <img class="window-icon" src="vista-icons/themes-16.png" alt="">
             <span class="window-title">Display Properties</span>
             <div class="window-controls">
                 <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('themes')">_</a>
@@ -193,48 +299,56 @@
             </div>
         </div>
         <div class="window-content">
-            <h3>Desktop Themes</h3>
-            <p>Choose a color scheme for your desktop:</p>
-            <br>
+            <h3>Window Colour</h3>
+            <p>Choose a colour for your windows, or go back to Windows Classic.</p>
 
-            <div style="border: 1px inset #c0c0c0; padding: 8px; background: #f0f0f0; margin-bottom: 10px;">
-                <h4>Available Themes:</h4>
-                <div style="margin: 8px 0;">
+            <div class="theme-options">
+                <label class="theme-option">
                     <input type="radio" id="default-theme" name="theme" value="default" checked onchange="previewTheme('default')">
-                    <label for="default-theme">Windows Standard</label>
-                </div>
-                <div style="margin: 8px 0;">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #bfe6ff, #3a9be6);"></span>
+                    Sky (Aero)
+                </label>
+                <label class="theme-option">
                     <input type="radio" id="pink-theme" name="theme" value="pink" onchange="previewTheme('pink')">
-                    <label for="pink-theme">Pastel Pink</label>
-                </div>
-                <div style="margin: 8px 0;">
-                    <input type="radio" id="cyberpunk-theme" name="theme" value="cyberpunk" onchange="previewTheme('cyberpunk')">
-                    <label for="cyberpunk-theme">Cyberpunk</label>
-                </div>
-                <div style="margin: 8px 0;">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #ffd6ea, #e0559a);"></span>
+                    Pastel Pink
+                </label>
+                <label class="theme-option">
                     <input type="radio" id="lilac-theme" name="theme" value="lilac" onchange="previewTheme('lilac')">
-                    <label for="lilac-theme">Lilac</label>
-                </div>
-                <div style="margin: 8px 0;">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #e6dcff, #8a63d2);"></span>
+                    Lilac
+                </label>
+                <label class="theme-option">
                     <input type="radio" id="green-theme" name="theme" value="green" onchange="previewTheme('green')">
-                    <label for="green-theme">Forest Green</label>
-                </div>
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #d4f7c9, #2e9e47);"></span>
+                    Forest Green
+                </label>
+                <label class="theme-option">
+                    <input type="radio" id="cyberpunk-theme" name="theme" value="cyberpunk" onchange="previewTheme('cyberpunk')">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #ff2bd6, #1a0a33 55%, #00e5ff);"></span>
+                    Cyberpunk
+                </label>
+                <label class="theme-option">
+                    <input type="radio" id="classic-theme" name="theme" value="classic" onchange="previewTheme('classic')">
+                    <span class="theme-swatch" style="background: #c0c0c0; border-radius: 0;"></span>
+                    Windows Classic (98)
+                </label>
             </div>
 
-            <div style="border: 1px inset #c0c0c0; padding: 8px; background: #f0f0f0;">
-                <h4>Preview:</h4>
-                <div id="theme-preview" style="border: 1px solid #808080; height: 100px; margin: 8px 0; position: relative;">
-                    <div id="preview-desktop" style="width: 100%; height: 100%; background: #008080; position: relative;">
-                        <div id="preview-window" style="background: #c0c0c0; border: 1px outset #c0c0c0; margin: 10px; padding: 0; width: 120px; position: absolute;">
-                            <div id="preview-titlebar" style="background: linear-gradient(90deg, #000080 0%, #0040c0 100%); color: white; padding: 2px 4px; font-size: 9px; font-weight: bold;">Sample Window</div>
-                            <div id="preview-content" style="padding: 4px; font-size: 9px; color: #000000; background: #c0c0c0;">This is a preview of the selected theme.</div>
-                            <div id="preview-button" style="background: #c0c0c0; border: 1px outset #c0c0c0; margin: 4px; padding: 2px 8px; font-size: 8px; display: inline-block;">Button</div>
+            <div class="theme-preview-box">
+                <div id="theme-preview">
+                    <div id="preview-desktop">
+                        <div id="preview-window">
+                            <div id="preview-titlebar">Sample Window</div>
+                            <div id="preview-content">
+                                This is a preview of the selected theme.
+                                <div id="preview-button">Button</div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <br>
             <div class="center">
                 <button onclick="applyCurrentTheme()">Apply</button>
                 <button onclick="applyCurrentTheme(); closeWindow('themes');">OK</button>
@@ -246,6 +360,7 @@
     <!-- Notepad Window -->
     <div class="window" id="notepad-window" style="top: 140px; left: 250px; width: 400px; height: 300px;">
         <div class="window-header">
+            <img class="window-icon" src="vista-icons/notepad-16.png" alt="">
             <span class="window-title">Untitled - Notepad</span>
             <div class="window-controls">
                 <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('notepad')">_</a>
@@ -265,13 +380,87 @@ Try typing something!</textarea>
         </div>
     </div>
 
+    <!-- Music Player Window -->
+    <div class="window skin-aero" id="music-window" style="top: 60px; left: 220px; width: 340px; height: 560px;">
+        <div class="window-header">
+            <img class="window-icon" src="vista-icons/music-16.png" alt="">
+            <span class="window-title">My Music</span>
+            <div class="window-controls">
+                <a href="#" class="window-button minimize-btn" onclick="minimizeWindow('music')">_</a>
+                <a href="#" class="window-button close-btn" onclick="closeWindow('music')">×</a>
+            </div>
+        </div>
+        <div class="window-content music-content">
+            <div class="player">
+                <!-- Floating bubbles (Aero skin only, decorative) -->
+                <div class="player-bubbles" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                </div>
+
+                <!-- Display: play state, time, visualiser and scrolling title -->
+                <div class="player-display">
+                    <div class="player-display-left">
+                        <div class="player-readout">
+                            <span id="player-state" class="player-state">&#10074;&#10074;</span>
+                            <span id="player-time" class="player-time">00:00</span>
+                        </div>
+                        <canvas id="player-visualiser" class="player-visualiser" width="76" height="18"></canvas>
+                    </div>
+                    <div class="player-display-right">
+                        <div id="player-marquee" class="player-marquee">MY MUSIC</div>
+                        <div class="player-badges">
+                            <span>SPOTIFY</span><span>STEREO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seek bar -->
+                <input type="range" id="player-seek" class="player-seek" min="0" max="1" value="0"
+                       aria-label="Seek" oninput="onSeekInput()" onchange="onSeekChange(this.value)">
+
+                <!-- Transport buttons -->
+                <div class="player-controls">
+                    <button class="player-btn" onclick="musicPrev()" title="Previous playlist" aria-label="Previous playlist">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg>
+                    </button>
+                    <button class="player-btn player-btn-play" onclick="musicPlay()" title="Play" aria-label="Play">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg>
+                    </button>
+                    <button class="player-btn" onclick="musicPause()" title="Pause" aria-label="Pause">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
+                    </button>
+                    <button class="player-btn" onclick="musicStop()" title="Stop" aria-label="Stop">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z"/></svg>
+                    </button>
+                    <button class="player-btn" onclick="musicNext()" title="Next playlist" aria-label="Next playlist">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg>
+                    </button>
+                    <span class="player-controls-spacer"></span>
+                    <button class="player-text-btn" onclick="toggleMusicSkin()" title="Switch between Aero and Classic skins">Skin</button>
+                    <button class="player-text-btn" onclick="musicOpenInSpotify()" title="Open in Spotify">Open</button>
+                </div>
+
+                <!-- Playlists -->
+                <div class="player-section-title">PLAYLISTS</div>
+                <ol id="player-playlists" class="player-playlists"></ol>
+
+                <!-- Spotify embed (track list and sign-in) -->
+                <div class="player-embed">
+                    <div id="spotify-embed"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <!-- TASKBAR -->
 <div class="taskbar">
-    <div class="start-button" onclick="toggleStartMenu()">
+    <div class="start-button" onclick="toggleStartMenu()" title="Start">
+        <img class="start-orb" src="vista-icons/start-orb-48.png" alt="Start">
         <i class="fab fa-windows"></i>
-        Start
+        <span class="start-label">Start</span>
     </div>
 
     <div class="taskbar-items" id="taskbar-items">
@@ -286,34 +475,62 @@ Try typing something!</textarea>
 <!-- START MENU -->
 <div class="start-menu" id="start-menu">
     <div class="start-menu-header">
+        <img class="start-menu-user" src="vista-icons/user-tile-48.png" alt="">
         <i class="fab fa-windows"></i>
-        Windows 98
+        <span class="label-classic">Windows 98</span>
+        <span class="label-aero">Faith's Desktop</span>
     </div>
     <div class="start-menu-items">
         <div class="start-menu-item" onclick="openWindow('about')">
-            <img src="win98-icons/png/computer_explorer-4.png" alt="">
+            <img class="icon-aero" src="vista-icons/about-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/computer_explorer-4.png" alt="">
             About Me
         </div>
         <div class="start-menu-item" onclick="openWindow('projects')">
-            <img src="win98-icons/png/directory_open_file_mydocs-4.png" alt="">
+            <img class="icon-aero" src="vista-icons/projects-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/directory_open_file_mydocs-4.png" alt="">
             My Projects
+        </div>
+        <div class="start-menu-item" onclick="openWindow('artwork')">
+            <img class="icon-aero" src="vista-icons/artwork-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/paint_file-4.png" alt="">
+            My Artwork
+        </div>
+        <div class="start-menu-item" onclick="openWindow('photos')">
+            <img class="icon-aero" src="vista-icons/photos-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/camera-2.png" alt="">
+            My Photos
+        </div>
+        <div class="start-menu-item" onclick="openWindow('videos')">
+            <img class="icon-aero" src="vista-icons/videos-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/camera_vid-1.png" alt="">
+            My Videos
+        </div>
+        <div class="start-menu-item" onclick="openWindow('music')">
+            <img class="icon-aero" src="vista-icons/music-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/cd_audio_cd-1.png" alt="">
+            My Music
         </div>
         <div class="start-menu-separator"></div>
         <div class="start-menu-item" onclick="openWindow('calculator')">
-            <img src="win98-icons/png/calculator-1.png" alt="">
+            <img class="icon-aero" src="vista-icons/calculator-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/calculator-1.png" alt="">
             Calculator
         </div>
         <div class="start-menu-item" onclick="openWindow('themes')">
-            <img src="win98-icons/png/themes-4.png" alt="">
+            <img class="icon-aero" src="vista-icons/themes-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/themes-4.png" alt="">
             Themes
         </div>
         <div class="start-menu-item" onclick="openWindow('notepad')">
-            <img src="win98-icons/png/notepad_1-1.png" alt="">
+            <img class="icon-aero" src="vista-icons/notepad-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/notepad_1-1.png" alt="">
             Notepad
         </div>
         <div class="start-menu-separator"></div>
-        <div class="start-menu-item" onclick="showShutdownDialog()">
-            <img src="win98-icons/png/shut_down_normal-4.png" alt="">
+        <div class="start-menu-item start-menu-shutdown" onclick="showShutdownDialog()">
+            <img class="icon-aero" src="vista-icons/shutdown-32.png" alt="">
+            <img class="icon-classic" src="win98-icons/png/shut_down_normal-4.png" alt="">
             Shut Down...
         </div>
     </div>
@@ -321,5 +538,8 @@ Try typing something!</textarea>
 
 <!-- Custom JavaScript -->
 <script src="script.js"></script>
+<script src="music.js"></script>
+<script src="projects.js"></script>
+<script src="gallery.js"></script>
 </body>
 </html>
