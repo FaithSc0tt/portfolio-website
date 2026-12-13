@@ -13,9 +13,9 @@ const MUSIC_PLAYLISTS = [
     // { name: 'Another Playlist', url: 'https://open.spotify.com/playlist/...' },
 ];
 
-// Skin the player starts with: 'aero' (glossy Frutiger Aero) or 'classic' (Windows 98).
-// A visitor's own choice is remembered in their browser.
-const MUSIC_DEFAULT_SKIN = 'aero';
+// The player's skin follows the site theme: Windows Classic gets the
+// 'classic' (Windows 98) skin, every other theme gets 'aero'. The Skin button
+// can still switch it until the theme next changes.
 
 // ===== PLAYER STATE =====
 let musicController = null;
@@ -251,12 +251,11 @@ function toggleMusicSkin() {
     const windowEl = document.getElementById('music-window');
     const skin = windowEl.classList.contains('skin-aero') ? 'classic' : 'aero';
     applyMusicSkin(skin);
-    // Only remember skins the visitor picked, so changing the default still works
-    try { localStorage.setItem('musicSkin', skin); } catch (e) { /* storage blocked */ }
 }
 
-(function restoreMusicSkin() {
-    let saved = null;
-    try { saved = localStorage.getItem('musicSkin'); } catch (e) { /* storage blocked */ }
-    applyMusicSkin(saved === 'classic' || saved === 'aero' ? saved : MUSIC_DEFAULT_SKIN);
-})();
+// Picks the skin that matches the current site theme
+function matchMusicSkinToTheme() {
+    applyMusicSkin(document.documentElement.classList.contains('aero') ? 'aero' : 'classic');
+}
+
+matchMusicSkinToTheme();

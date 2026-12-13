@@ -488,6 +488,11 @@ function changeTheme(themeName) {
     // Every theme except Windows Classic uses the Aero glass look
     root.classList.toggle('aero', themeName !== 'classic');
 
+    // Keep the music player's skin in step with the theme
+    if (typeof matchMusicSkinToTheme === 'function') {
+        matchMusicSkinToTheme();
+    }
+
     try { localStorage.setItem('siteTheme', themeName); } catch (e) { /* storage blocked */ }
 }
 
