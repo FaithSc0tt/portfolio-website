@@ -12,6 +12,10 @@ const MUSIC_PLAYLISTS = [
     // { name: 'Another Playlist', url: 'https://open.spotify.com/playlist/...' },
 ];
 
+// Skin the player starts with: 'aero' (glossy Frutiger Aero) or 'classic' (Windows 98).
+// A visitor's own choice is remembered in their browser.
+const MUSIC_DEFAULT_SKIN = 'aero';
+
 // ===== PLAYER STATE =====
 let musicController = null;
 let musicInitialised = false;
@@ -195,6 +199,12 @@ function startVisualiser() {
     const gap = 1;
     const levels = new Array(barCount).fill(0);
 
+    // Bar colours come from the current skin's CSS (--viz-low/mid/high)
+    const styles = getComputedStyle(canvas);
+    const colourLow = styles.getPropertyValue('--viz-low').trim() || '#00c000';
+    const colourMid = styles.getPropertyValue('--viz-mid').trim() || '#e0e000';
+    const colourHigh = styles.getPropertyValue('--viz-high').trim() || '#ff3000';
+
     cancelAnimationFrame(visualiserFrame);
 
     function draw() {
@@ -213,9 +223,9 @@ function startVisualiser() {
             const h = Math.round(levels[i]);
             const x = i * (barWidth + gap);
             const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
-            gradient.addColorStop(0, '#00c000');
-            gradient.addColorStop(0.6, '#e0e000');
-            gradient.addColorStop(1, '#ff3000');
+            gradient.addColorStop(0, colourLow);
+            gradient.addColorStop(0.6, colourMid);
+            gradient.addColorStop(1, colourHigh);
             ctx.fillStyle = gradient;
             ctx.fillRect(x, canvas.height - h, barWidth, h);
         }
@@ -226,3 +236,26 @@ function startVisualiser() {
     }
     draw();
 }
+
+// ===== SKINS =====
+function applyMusicSkin(skin) {
+    const windowEl = document.getElementById('music-window');
+    if (!windowEl) return;
+    windowEl.classList.remove('skin-aero', 'skin-classic');
+    windowEl.classList.add('skin-' + skin);
+    if (musicIsPlaying) startVisualiser(); // pick up the new skin's colours
+}
+
+function toggleMusicSkin() {
+    const windowEl = document.getElementById('music-window');
+    const skin = windowEl.classList.contains('skin-aero') ? 'classic' : 'aero';
+    applyMusicSkin(skin);
+    // Only remember skins the visitor picked, so changing the default still works
+    try { localStorage.setItem('musicSkin', skin); } catch (e) { /* storage blocked */ }
+}
+
+(function restoreMusicSkin() {
+    let saved = null;
+    try { saved = localStorage.getItem('musicSkin'); } catch (e) { /* storage blocked */ }
+    applyMusicSkin(saved === 'classic' || saved === 'aero' ? saved : MUSIC_DEFAULT_SKIN);
+})();

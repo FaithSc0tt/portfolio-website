@@ -266,7 +266,7 @@ Try typing something!</textarea>
     </div>
 
     <!-- Music Player Window -->
-    <div class="window" id="music-window" style="top: 60px; left: 220px; width: 340px; height: 560px;">
+    <div class="window skin-aero" id="music-window" style="top: 60px; left: 220px; width: 340px; height: 560px;">
         <div class="window-header">
             <span class="window-title">My Music</span>
             <div class="window-controls">
@@ -276,6 +276,12 @@ Try typing something!</textarea>
         </div>
         <div class="window-content music-content">
             <div class="player">
+                <!-- Floating bubbles (Aero skin only, decorative) -->
+                <div class="player-bubbles" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                </div>
+
                 <!-- Display: play state, time, visualiser and scrolling title -->
                 <div class="player-display">
                     <div class="player-display-left">
@@ -299,12 +305,24 @@ Try typing something!</textarea>
 
                 <!-- Transport buttons -->
                 <div class="player-controls">
-                    <button onclick="musicPrev()" title="Previous playlist" aria-label="Previous playlist">&#9198;</button>
-                    <button onclick="musicPlay()" title="Play" aria-label="Play">&#9654;</button>
-                    <button onclick="musicPause()" title="Pause" aria-label="Pause">&#9208;</button>
-                    <button onclick="musicStop()" title="Stop" aria-label="Stop">&#9209;</button>
-                    <button onclick="musicNext()" title="Next playlist" aria-label="Next playlist">&#9197;</button>
-                    <button onclick="musicOpenInSpotify()" class="player-open" title="Open in Spotify">Open</button>
+                    <button class="player-btn" onclick="musicPrev()" title="Previous playlist" aria-label="Previous playlist">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg>
+                    </button>
+                    <button class="player-btn player-btn-play" onclick="musicPlay()" title="Play" aria-label="Play">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg>
+                    </button>
+                    <button class="player-btn" onclick="musicPause()" title="Pause" aria-label="Pause">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
+                    </button>
+                    <button class="player-btn" onclick="musicStop()" title="Stop" aria-label="Stop">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z"/></svg>
+                    </button>
+                    <button class="player-btn" onclick="musicNext()" title="Next playlist" aria-label="Next playlist">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg>
+                    </button>
+                    <span class="player-controls-spacer"></span>
+                    <button class="player-text-btn" onclick="toggleMusicSkin()" title="Switch between Aero and Classic skins">Skin</button>
+                    <button class="player-text-btn" onclick="musicOpenInSpotify()" title="Open in Spotify">Open</button>
                 </div>
 
                 <!-- Playlists -->
